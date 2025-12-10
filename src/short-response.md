@@ -26,17 +26,19 @@ Part B: How would you modify the code so that reassigning `playlist2.songCount` 
 
 ### Response 1
 
-Your response...
+When playlist.songCount is logged to the console, it will log 15 because since playlist2 is equal to playlist1, the two objects share the same property. To make playlist2 a true copy of playlist1, you’ll need to make a shallow clone using a Spread Operator.
 
 **Corrected Code:**
 
+
 ```js
-// fix this!
 const playlist1 = { name: "My Favorites", songCount: 10 };
-const playlist2 = playlist1;
+const playlist2 = { ...playlist1 }; // Make a copy that isn’t connected to the original object
 playlist2.songCount = 15;
-console.log(playlist1.songCount);
+console.log(playlist1.songCount); // Printed 10
+
 ```
+
 
 ---
 
@@ -60,7 +62,13 @@ For each task below, identify which array method (forEach, filter, map, find, or
 
 ### Response 2
 
-Your response...
+1. For this task, I’ll use the filter() method to only take students who scored above 85.
+
+2. I’ll use the find() method to find the students by name, and once I have that student, I’ll update their grade. 
+
+3. To get the average grade of all students, I’ll use the reduce() method.
+
+4. I’ll use the forEach() method to get all student names and grades to make an array of strings.
 
 ---
 
