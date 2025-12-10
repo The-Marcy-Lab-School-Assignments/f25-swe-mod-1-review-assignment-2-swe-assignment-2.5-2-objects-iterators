@@ -26,7 +26,7 @@ Part B: How would you modify the code so that reassigning `playlist2.songCount` 
 
 ### Response 1
 
-When playlist.songCount is logged to the console, it will log 15 because since playlist2 is equal to playlist1, the two objects share the same property. To make playlist2 a true copy of playlist1, you’ll need to make a shallow clone using a Spread Operator.
+When `playlist.songCount` is logged to the **console**, it will log **15** because since `playlist2` is **equal** to `playlist1`, the two objects share the same **property**. To make playlist2 a true copy of playlist1, you’ll need to make a shallow clone using a **Spread Operator**.
 
 **Corrected Code:**
 
@@ -62,13 +62,13 @@ For each task below, identify which array method (forEach, filter, map, find, or
 
 ### Response 2
 
-1. For this task, I’ll use the filter() method to only take students who scored above 85.
+1. For this task, I’ll use the `filter()` method to only take students who scored above **85**.
 
-2. I’ll use the find() method to find the students by name, and once I have that student, I’ll update their grade. 
+2. I’ll use the `find()` method to find the students by name, and once I have that student, I’ll update their **grade**. 
 
-3. To get the average grade of all students, I’ll use the reduce() method.
+3. To get the **average** grade of all students, I’ll use the `reduce()` method.
 
-4. I’ll use the forEach() method to get all student names and grades to make an array of strings.
+4. I’ll use the `forEach()` method to get all student names and grades to make an **array of strings**.
 
 ---
 
@@ -90,7 +90,21 @@ console.log(upperCaseLetters);
 
 ### Response 3
 
-Your response...
+The error occurs because the array method the value **upperCaseLetters** uses cannot use `capitalize()`, since `map()` doesn’t have a **parameter** to use the function with. To fix the error, you need to add an **arrow function** with a parameter that allows me to use the capitalize function.
+
+### Example: 
+
+```js
+const letters = ['a', 'b', 'c', 'd'];
+const capitalize = (str) => str.toUpperCase();
+
+const upperCaseLetters = letters.map(letter => { 
+  return capitalize(letter) 
+});
+
+console.log(upperCaseLetters);
+
+```
 
 ---
 
@@ -119,4 +133,8 @@ const grandTotal = orders.reduce((sum, order) => {
 
 ### Response 4
 
-Your response...
+A: When the value **grandTotal** is log, it will equal **135**.
+
+B: The zero at the end of the reduce method is the **initial number value** that the value **sum** starts at in the **expression**. It is important because without an initial value to start with the first **element** in the array, which is an object, this would log something that is not a number.
+
+C: In the **first** iteration of the reduce method, the value of sum is equal to the initial value, which is 0. The value of `order.total` is 45, and 0 + 45 would return the value of sum as **45**.
